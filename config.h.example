@@ -1,0 +1,34 @@
+#pragma once
+
+// Copy this file to config.h and set your own home coordinates.
+// config.h is gitignored — CENTER_LAT/CENTER_LON reveal your home location,
+// so never commit the real values.
+
+#define PROGRAM_NAME "ATC01"
+#define PROGRAM_VERSION "0.1.0"
+
+// Home position (hardcoded for v1 — will become configurable in a future version)
+#define CENTER_LAT 0.0000000
+#define CENTER_LON 0.0000000
+
+// adsb.fi query radius, nautical miles (max 250 per adsb.fi opendata API)
+#define RADIUS_NM 25
+
+// How often to refetch aircraft data while on the radar screen
+#define POLL_INTERVAL_MS 15000UL
+
+// WiFi connect timeout before showing an error and retrying
+#define WIFI_CONNECT_TIMEOUT_MS 20000UL
+
+// Max aircraft to track/draw per fetch
+#define MAX_AIRCRAFT 32
+
+// Screen geometry (240x240 round GC9A01)
+#define SCREEN_WIDTH 240
+#define SCREEN_HEIGHT 240
+#define SCREEN_CENTER_X (SCREEN_WIDTH / 2)
+#define SCREEN_CENTER_Y (SCREEN_HEIGHT / 2)
+#define RADAR_RADIUS_PX 110
+
+// Length of the short heading-direction line drawn from each aircraft blip
+#define HEADING_LINE_LEN_PX 8
