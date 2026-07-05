@@ -17,11 +17,29 @@ void drawBootScreen() {
   tft.setTextDatum(MC_DATUM);
 
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
-  tft.setTextSize(2);
-  tft.drawString(PROGRAM_NAME, SCREEN_CENTER_X, SCREEN_CENTER_Y - 12);
+  tft.setTextSize(3);
+  tft.drawString(PROGRAM_NAME, SCREEN_CENTER_X, SCREEN_CENTER_Y - 20);
 
-  tft.setTextSize(1);
-  tft.drawString(String("v") + PROGRAM_VERSION, SCREEN_CENTER_X, SCREEN_CENTER_Y + 12);
+  tft.setTextSize(2);
+  tft.drawString(String("v") + PROGRAM_VERSION, SCREEN_CENTER_X, SCREEN_CENTER_Y + 20);
+}
+
+static void statusDotPosition(int &x, int &y) {
+  double angleRad = radians(STATUS_DOT_ANGLE_DEG);
+  x = SCREEN_CENTER_X + (int)round(STATUS_DOT_RADIUS_PX * sin(angleRad));
+  y = SCREEN_CENTER_Y - (int)round(STATUS_DOT_RADIUS_PX * cos(angleRad));
+}
+
+void drawFetchingIndicator() {
+  int x, y;
+  statusDotPosition(x, y);
+  tft.fillCircle(x, y, STATUS_DOT_SIZE_PX, TFT_GREEN);
+}
+
+void drawFetchFailedIndicator() {
+  int x, y;
+  statusDotPosition(x, y);
+  tft.fillCircle(x, y, STATUS_DOT_SIZE_PX, TFT_RED);
 }
 
 void drawStatus(const char *line1, const char *line2) {

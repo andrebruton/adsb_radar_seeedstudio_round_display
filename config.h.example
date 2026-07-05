@@ -5,7 +5,10 @@
 // so never commit the real values.
 
 #define PROGRAM_NAME "ATC01"
-#define PROGRAM_VERSION "0.1.0"
+#define PROGRAM_VERSION "0.2.1"
+
+// How long to hold the boot splash screen before connecting to WiFi
+#define BOOT_SCREEN_DURATION_MS 3000UL
 
 // Home position (hardcoded for v1 — will become configurable in a future version)
 #define CENTER_LAT 0.0000000
@@ -32,3 +35,9 @@
 
 // Length of the short heading-direction line drawn from each aircraft blip
 #define HEADING_LINE_LEN_PX 8
+
+// Fetch status dot: placed on the NE diagonal, inset from the round glass's
+// visible edge (radius SCREEN_WIDTH/2) so it isn't clipped by the bezel.
+#define STATUS_DOT_ANGLE_DEG 45
+#define STATUS_DOT_RADIUS_PX 108
+#define STATUS_DOT_SIZE_PX 8

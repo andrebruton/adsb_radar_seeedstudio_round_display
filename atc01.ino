@@ -32,7 +32,7 @@ void loop() {
   switch (state) {
     case STATE_BOOT: {
       drawBootScreen();
-      if (millis() - stateEnteredAt > 1500) {
+      if (millis() - stateEnteredAt > BOOT_SCREEN_DURATION_MS) {
         beginWifiConnect();
         enterState(STATE_WIFI_CONNECTING);
       }
@@ -56,11 +56,11 @@ void loop() {
     }
 
     case STATE_FETCHING: {
-      drawStatus("Fetching aircraft...");
+      drawFetchingIndicator();
       aircraftCount = fetchAircraft(aircraft, MAX_AIRCRAFT, CENTER_LAT, CENTER_LON, RADIUS_NM);
 
       if (aircraftCount < 0) {
-        drawStatus("Fetch failed", "retrying...");
+        drawFetchFailedIndicator();
         delay(2000);
         if (!isWifiConnected()) {
           beginWifiConnect();
